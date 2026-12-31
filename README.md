@@ -8,7 +8,7 @@
 
 **Nhận chuyển khoản ngân hàng trên web của bạn, không qua trung gian thanh toán.**
 
-[![CI](https://github.com/NamHuynh208/Mypay-qr-payment-checker/actions/workflows/ci.yml/badge.svg)](https://github.com/NamHuynh208/Mypay-qr-payment-checker/actions/workflows/ci.yml)
+[![CI](https://github.com/anhtrut/Mypay-qr-payment-checker/actions/workflows/ci.yml/badge.svg)](https://github.com/anhtrut/Mypay-qr-payment-checker/actions/workflows/ci.yml)
 [![Giấy phép: Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-2563c4)](LICENSE)
 [![Viết bằng Rust](https://img.shields.io/badge/built_with-Rust-2563c4?logo=rust)](https://www.rust-lang.org)
 [![Docker: amd64 và arm64](https://img.shields.io/badge/docker-amd64_%7C_arm64-2563c4?logo=docker&logoColor=white)](docs/vi/installation.md)
@@ -115,15 +115,15 @@ Chạy một lệnh. Lệnh sẽ hỏi bạn muốn dùng bản ứng dụng (nh
 Windows (PowerShell):
 
 ```powershell
-irm https://github.com/NamHuynh208/Mypay-qr-payment-checker/releases/latest/download/install.ps1 | iex
+irm https://github.com/anhtrut/Mypay-qr-payment-checker/releases/latest/download/install.ps1 | iex
 ```
 
-Hoặc tải [Mypay-Setup.cmd](https://github.com/NamHuynh208/Mypay-qr-payment-checker/releases/latest/download/Mypay-Setup.cmd) rồi bấm đúp.
+Hoặc tải [Mypay-Setup.cmd](https://github.com/anhtrut/Mypay-qr-payment-checker/releases/latest/download/Mypay-Setup.cmd) rồi bấm đúp.
 
 macOS, Linux:
 
 ```bash
-curl -fsSL https://github.com/NamHuynh208/Mypay-qr-payment-checker/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/anhtrut/Mypay-qr-payment-checker/releases/latest/download/install.sh | sh
 ```
 
 Sau đó cửa sổ lệnh hiện địa chỉ và mật khẩu dashboard. Bấm biểu tượng **Mypay** vừa được tạo, hoặc mở địa chỉ đó (thường là <http://localhost:3001>), đăng nhập rồi làm theo khung **Bắt đầu**. Dữ liệu nằm trong thư mục `mypay` ở thư mục cá nhân của bạn. Muốn cập nhật thì chạy lại đúng lệnh đó.
@@ -168,7 +168,7 @@ Vietcombank và Techcombank đã được thử trọn vẹn: khoản chuyển t
 | VietinBank, BIDV, OCB | Chỉ với dữ liệu mẫu                          | Bấm **Kết nối** rồi nhập captcha hoặc OTP             |
 | Timo                  | Chỉ với dữ liệu mẫu                          | OTP lần đầu; chặn IP của một số server nước ngoài     |
 
-Ngân hàng nào chạy được hoặc bị lỗi, bạn hãy gửi [báo cáo ngân hàng](https://github.com/NamHuynh208/Mypay-qr-payment-checker/issues/new?template=bank_report.yml) để bảng này luôn đúng. Chi tiết từng ngân hàng ở [Ngân hàng](docs/vi/banks.md).
+Ngân hàng nào chạy được hoặc bị lỗi, bạn hãy gửi [báo cáo ngân hàng](https://github.com/anhtrut/Mypay-qr-payment-checker/issues/new?template=bank_report.yml) để bảng này luôn đúng. Chi tiết từng ngân hàng ở [Ngân hàng](docs/vi/banks.md).
 
 ## Tài liệu
 

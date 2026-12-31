@@ -1,9 +1,10 @@
-# irm https://github.com/NamHuynh208/Mypay-qr-payment-checker/releases/latest/download/install.ps1 | iex
+# irm https://github.com/anhtrut/Mypay-qr-payment-checker/releases/latest/download/install.ps1 | iex
 # ASCII only: Windows PowerShell 5.1 misreads accented text piped from irm.
 & {
   $ErrorActionPreference = 'Stop'
   $ProgressPreference = 'SilentlyContinue'
-  $release = 'https://github.com/NamHuynh208/Mypay-qr-payment-checker/releases/latest/download'
+  $releaseRepository = if ($env:MYPAY_RELEASE_REPOSITORY) { $env:MYPAY_RELEASE_REPOSITORY } else { 'anhtrut/Mypay-qr-payment-checker' }
+  $release = "https://github.com/$releaseRepository/releases/latest/download"
   $dir = if ($env:MYPAY_DIR) { $env:MYPAY_DIR } else { Join-Path $env:USERPROFILE 'mypay' }
   $program = Join-Path $dir 'mypay.exe'
   $newProgram = Join-Path $dir '.mypay-download.exe'
@@ -98,7 +99,9 @@
       New-DataFolder
       Set-FreePort
       Write-Host 'Downloading Mypay...'
-      Invoke-WebRequest "$release/mypay-win32-x64.exe" -OutFile $newProgram -UseBasicParsing
+      $windowsVersion = [version](Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion').CurrentVersion
+      $binaryAsset = if ($windowsVersion.Major -lt 10) { 'mypay-win2012r2-x64.exe' } else { 'mypay-win32-x64.exe' }
+      Invoke-WebRequest "$release/$binaryAsset" -OutFile $newProgram -UseBasicParsing
       # PowerShell ISE takes any message of a program for an error. Exit codes are checked instead.
       $ErrorActionPreference = 'Continue'
       $oldDir = $env:MYPAY_DIR
