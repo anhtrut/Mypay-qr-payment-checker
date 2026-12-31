@@ -5,15 +5,15 @@
 Windows (PowerShell):
 
 ```powershell
-irm https://github.com/NamHuynh208/Mypay-qr-payment-checker/releases/latest/download/install.ps1 | iex
+irm https://github.com/anhtrut/Mypay-qr-payment-checker/releases/latest/download/install.ps1 | iex
 ```
 
-Prefer not to type a command on Windows? Download [Mypay-Setup.cmd](https://github.com/NamHuynh208/Mypay-qr-payment-checker/releases/latest/download/Mypay-Setup.cmd) and double-click it; it runs the same command. Windows may warn about a file from the internet: choose **More info** → **Run anyway**, or **Run**.
+Prefer not to type a command on Windows? Download [Mypay-Setup.cmd](https://github.com/anhtrut/Mypay-qr-payment-checker/releases/latest/download/Mypay-Setup.cmd) and double-click it; it runs the same command. Windows may warn about a file from the internet: choose **More info** → **Run anyway**, or **Run**.
 
 macOS, Linux:
 
 ```bash
-curl -fsSL https://github.com/NamHuynh208/Mypay-qr-payment-checker/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/anhtrut/Mypay-qr-payment-checker/releases/latest/download/install.sh | sh
 ```
 
 The script asks which version you want:
@@ -27,6 +27,8 @@ The script asks which version you want:
 Both are always on: Mypay starts with your computer and again if it stops. On Windows and macOS that means when you log in. A sleeping computer cannot see payments. On Windows and macOS the app version keeps the computer from going to sleep by itself (the screen still turns off; `KEEP_AWAKE=false` undoes this). Closing the lid of a laptop still puts it to sleep, and with Docker or a Linux desktop you have to turn off sleep yourself.
 
 The script puts Mypay in a `mypay` folder in your home directory, starts it, then prints the dashboard address and password. Run the same command again to update; if the new version of the app does not start, the one before it comes back. To install somewhere else, set `MYPAY_DIR` first. To skip the question, set `MYPAY_MODE` to `app` or `docker`. On Linux as root, choose Docker or log in with a normal account: the script does not install the app as root unless you set `MYPAY_MODE=app`, because Chrome has no sandbox there. You can read the scripts before running them: [install.ps1](../scripts/install.ps1), [install.sh](../scripts/install.sh).
+
+On Windows Server 2012 R2 and earlier Windows versions, the installer selects the separate `mypay-win2012r2-x64.exe` release asset. This binary uses Rust's [`x86_64-win7-windows-msvc` target](https://doc.rust-lang.org/rustc/platform-support.html), which is Tier 3 and is not maintained or tested by the Rust project. The fork's CI checks that it compiles, but runtime behavior has not been verified on Server 2012 R2. Windows Server 2012 R2 is out of security support, and Chrome 109 was the last supported Chrome version for it. Prefer a supported server OS for real financial-account access. The Windows app starts at the account's logon and is managed by Task Scheduler, so after a reboot that account must log in before Mypay starts.
 
 It also adds a **Mypay** icon that opens the dashboard in a window of its own, through Chrome or Edge, or in your default browser if you have neither. The icon is on the desktop and in the Start menu (Windows), in the Applications folder of your home directory (macOS), or among your applications (Linux with a screen). Mypay runs in the background, so you can close that window at any time.
 

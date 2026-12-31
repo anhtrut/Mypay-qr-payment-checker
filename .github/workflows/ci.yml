@@ -163,6 +163,30 @@ jobs:
           "$MYPAY_DIR/mypay" uninstall
           if curl -s -o /dev/null http://localhost:3001/login; then exit 1; fi
 
+  windows-server-2012-r2:
+    name: Build (Windows Server 2012 R2)
+    if: github.event_name != 'schedule'
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: nightly
+          components: rust-src
+      - name: Install Windows build dependencies
+        shell: pwsh
+        run: |
+          choco install nasm -y
+          echo "C:\Program Files\NASM" >> $env:GITHUB_PATH
+          if (Test-Path 'C:\Program Files\LLVM\bin') {
+            echo "LIBCLANG_PATH=C:\Program Files\LLVM\bin" >> $env:GITHUB_ENV
+          }
+      - name: Build Windows Server 2012 R2-compatible binary
+        run: cargo -Z build-std=std,panic_abort build --locked --release --bin mypay --target x86_64-win7-windows-msvc
+
   dependencies:
     name: Advisories and licenses
     runs-on: ubuntu-latest

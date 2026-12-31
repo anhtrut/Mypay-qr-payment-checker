@@ -8,7 +8,7 @@
 
 **Accept Vietnamese bank transfers on your website, with no payment intermediary.**
 
-[![CI](https://github.com/NamHuynh208/Mypay-qr-payment-checker/actions/workflows/ci.yml/badge.svg)](https://github.com/NamHuynh208/Mypay-qr-payment-checker/actions/workflows/ci.yml)
+[![CI](https://github.com/anhtrut/Mypay-qr-payment-checker/actions/workflows/ci.yml/badge.svg)](https://github.com/anhtrut/Mypay-qr-payment-checker/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-2563c4)](LICENSE)
 [![Built with Rust](https://img.shields.io/badge/built_with-Rust-2563c4?logo=rust)](https://www.rust-lang.org)
 [![Docker: amd64 and arm64](https://img.shields.io/badge/docker-amd64_%7C_arm64-2563c4?logo=docker&logoColor=white)](docs/installation.md)
@@ -115,15 +115,15 @@ Run one command. It asks whether you want the app (light, nothing else to instal
 Windows (PowerShell):
 
 ```powershell
-irm https://github.com/NamHuynh208/Mypay-qr-payment-checker/releases/latest/download/install.ps1 | iex
+irm https://github.com/anhtrut/Mypay-qr-payment-checker/releases/latest/download/install.ps1 | iex
 ```
 
-Or download [Mypay-Setup.cmd](https://github.com/NamHuynh208/Mypay-qr-payment-checker/releases/latest/download/Mypay-Setup.cmd) and double-click it.
+Or download [Mypay-Setup.cmd](https://github.com/anhtrut/Mypay-qr-payment-checker/releases/latest/download/Mypay-Setup.cmd) and double-click it.
 
 macOS, Linux:
 
 ```bash
-curl -fsSL https://github.com/NamHuynh208/Mypay-qr-payment-checker/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/anhtrut/Mypay-qr-payment-checker/releases/latest/download/install.sh | sh
 ```
 
 The terminal then shows the dashboard address and password. Click the new **Mypay** icon or open that address (usually <http://localhost:3001>), log in and follow the **Get started** box. Your data is in the `mypay` folder of your home directory. Run the same command again to update.
@@ -168,7 +168,7 @@ Vietcombank and Techcombank have been tested all the way: a real transfer reache
 | VietinBank, BIDV, OCB | Sample data only                              | Press **Connect**, then enter a captcha or OTP         |
 | Timo                  | Sample data only                              | OTP the first time; blocks some foreign server IPs     |
 
-Did a bank work for you, or fail? Please send a [bank report](https://github.com/NamHuynh208/Mypay-qr-payment-checker/issues/new?template=bank_report.yml) so this table stays accurate. Details for each bank are in [Banks](docs/banks.md).
+Did a bank work for you, or fail? Please send a [bank report](https://github.com/anhtrut/Mypay-qr-payment-checker/issues/new?template=bank_report.yml) so this table stays accurate. Details for each bank are in [Banks](docs/banks.md).
 
 ## Documentation
 

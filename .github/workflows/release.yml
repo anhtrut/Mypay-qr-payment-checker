@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 env:
-  IMAGE: ghcr.io/namhuynh208/mypay
+  IMAGE: ghcr.io/${{ github.repository_owner }}/mypay
   # Otherwise the log and a build record show the event of GitHub, with the email address of who pushed.
   BUILDX_METADATA_PROVENANCE: disabled
   DOCKER_BUILD_RECORD_UPLOAD: false
@@ -156,8 +156,43 @@ jobs:
           path: dist/${{ matrix.asset }}
           if-no-files-found: error
 
+  binary-win2012r2:
+    needs: [ci, check]
+    runs-on: windows-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: nightly
+          components: rust-src
+      - name: Install Windows build dependencies
+        shell: pwsh
+        run: |
+          choco install nasm -y
+          echo "C:\Program Files\NASM" >> $env:GITHUB_PATH
+          if (Test-Path 'C:\Program Files\LLVM\bin') {
+            echo "LIBCLANG_PATH=C:\Program Files\LLVM\bin" >> $env:GITHUB_ENV
+          }
+      - name: Build Windows Server 2012 R2-compatible binary
+        run: cargo -Z build-std=std,panic_abort build --locked --release --bin mypay --target x86_64-win7-windows-msvc
+      - name: Stage binary
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp target/x86_64-win7-windows-msvc/release/mypay.exe dist/mypay-win2012r2-x64.exe
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: win2012r2-binary
+          path: dist/mypay-win2012r2-x64.exe
+          if-no-files-found: error
+
   release:
-    needs: [image-manifest, binary]
+    needs: [image-manifest, binary, binary-win2012r2]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -170,6 +205,10 @@ jobs:
           pattern: bin-*
           path: npm/bin
           merge-multiple: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: win2012r2-binary
+          path: release
       - run: chmod +x npm/bin/mypay-linux-* npm/bin/mypay-darwin-*
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
