@@ -19,4 +19,4 @@ Decisions:
 - 2026-12-31: keep the current Windows asset and add a separate legacy asset, so newer Windows users retain the tested release path.
 - 2026-12-31: leave bank adapters untouched. This pass addresses OS build compatibility only.
 
-Risk: the Rust Windows 7 target is Tier 3 and is not maintained or automatically tested by the Rust project. Successful CI compilation does not prove runtime behavior on the user's Server 2012 R2 VPS.
+Risk: the Rust Windows 7 target is Tier 3 and does not have the same project-level guarantees as higher-tier targets. Its target page notes that the maintainer tests it nightly on private infrastructure. Successful CI compilation does not prove runtime behavior on the user's Server 2012 R2 VPS.
